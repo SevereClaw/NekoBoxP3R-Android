@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- NekoBoxP3R: help + simple / advanced switch -->
+    <PreferenceCategory app:title="@string/app_name">
+        <Preference
+            app:icon="@drawable/ic_baseline_info_24"
+            app:key="p3rHelp"
+            app:summary="@string/p3r_help_summary"
+            app:title="@string/p3r_help_title" />
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_action_settings"
+            app:key="p3rAdvanced"
+            app:summary="@string/p3r_advanced_summary"
+            app:title="@string/p3r_advanced" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/general_settings">
         <SwitchPreference
             app:defaultValue="false"

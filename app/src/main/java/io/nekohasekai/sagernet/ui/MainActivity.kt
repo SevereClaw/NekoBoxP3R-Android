@@ -49,6 +49,7 @@ import io.nekohasekai.sagernet.ktx.parseProxies
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import io.nekohasekai.sagernet.ktx.runOnMainDispatcher
+import io.nekohasekai.sagernet.utils.P3RSimpleMode
 import moe.matsuri.nb4a.utils.Util
 
 class MainActivity : ThemedActivity(),
@@ -106,6 +107,12 @@ class MainActivity : ThemedActivity(),
 
         refreshNavMenu(DataStore.enableClashAPI)
 
+        // NekoBoxP3R: short "how to use" on the very first start
+        if (savedInstanceState == null && !DataStore.p3rHelpShown) {
+            DataStore.p3rHelpShown = true
+            P3RSimpleMode.showHelp(this)
+        }
+
         // NekoBoxP3R: create the default P3R route rules on the first start,
         // not only when the "Route" screen is opened
         runOnDefaultDispatcher {
@@ -141,6 +148,7 @@ class MainActivity : ThemedActivity(),
         if (::navigation.isInitialized) {
             navigation.menu.findItem(R.id.nav_traffic)?.isVisible = clashApi
             navigation.menu.findItem(R.id.nav_tuiguang)?.isVisible = !isPlay
+            P3RSimpleMode.applyToDrawer(navigation.menu, clashApi)
         }
     }
 
@@ -357,6 +365,11 @@ class MainActivity : ThemedActivity(),
             }
 
             R.id.nav_about -> displayFragment(AboutFragment())
+            R.id.nav_p3r_help -> {
+                P3RSimpleMode.showHelp(this)
+                binding.drawerLayout.closeDrawers()
+                return false
+            }
             R.id.nav_tuiguang -> {
                 launchCustomTab("https://neko-box.pages.dev/喵")
                 return false

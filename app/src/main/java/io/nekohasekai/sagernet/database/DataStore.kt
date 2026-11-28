@@ -86,6 +86,10 @@ object DataStore : OnPreferenceDataStoreChangeListener {
 
     var appTLSVersion by configurationStore.string(Key.APP_TLS_VERSION)
     var enableClashAPI by configurationStore.boolean(Key.ENABLE_CLASH_API)
+
+    // NekoBoxP3R: simple interface by default; "Advanced settings" shows everything
+    var p3rAdvanced by configurationStore.boolean("p3rAdvanced")
+    var p3rHelpShown by configurationStore.boolean("p3rHelpShown")
     var showBottomBar by configurationStore.boolean(Key.SHOW_BOTTOM_BAR)
 
     var allowInsecureOnRequest by configurationStore.boolean(Key.ALLOW_INSECURE_ON_REQUEST)

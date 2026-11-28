@@ -10,8 +10,8 @@
     <string name="app_version">Version</string>
     <string name="version_x">Version (%s)</string>
     <string name="logcat">Export debug information</string>
-    <string name="menu_configuration">Configuration</string>
-    <string name="menu_group">Group</string>
+    <string name="menu_configuration">Servers</string>
+    <string name="menu_group">Subscriptions and groups</string>
     <string name="menu_about">About</string>
     <string name="theme">Theme</string>
     <string name="document">Document</string>
@@ -138,7 +138,7 @@
     <string name="only">Only</string>
     <string name="metered">Metered Hint</string>
     <string name="metered_summary">Hint system to treat VPN as metered</string>
-    <string name="menu_route">Route</string>
+    <string name="menu_route">Rules: what goes via VPN</string>
     <string name="route_add">Create Route</string>
     <string name="delete_route_prompt">Are you sure you want to remove this route?</string>
     <string name="route_name">Route Name</string>
@@ -160,7 +160,7 @@
     <string name="route_asset_no_update">No update</string>
     <string name="route_asset_updated">Updated</string>
     <string name="route_not_asset">Not an asset file: excepted .db, but %s</string>
-    <string name="route_opt_bypass_lan">Bypass LAN</string>
+    <string name="route_opt_bypass_lan">Home network directly</string>
     <string name="route_opt_block_ads">Block ADs</string>
     <string name="route_opt_block_analysis">Block analysis</string>
     <string name="route_opt_block_quic">Block QUIC</string>
@@ -172,7 +172,7 @@
         productive. If the server does not support it, you will not be able to access the Internet.</string>
     <string name="mux_concurrency">Mux Concurrent Connections</string>
     <string name="tcp_keep_alive_interval">TCP keep active packet delivery interval</string>
-    <string name="proxied_apps">Apps VPN mode</string>
+    <string name="proxied_apps">Choose apps for VPN</string>
     <string name="proxied_apps_summary">Configure VPN mode for selected apps</string>
     <string name="on">On</string>
     <string name="off">Off</string>
@@ -182,7 +182,7 @@
     <string name="clear_selections">Clear selections</string>
     <string name="bypass_apps">Bypass</string>
     <string name="show_system_apps">Show system apps</string>
-    <string name="auto_connect">Auto Connect</string>
+    <string name="auto_connect">Connect on start</string>
     <string name="auto_connect_summary">Enable proxy on startup/app update if it was running before</string>
     <string name="direct_boot_aware">Allow Toggling in Lock Screen</string>
     <string name="direct_boot_aware_summary">Your selected profile information will be less
@@ -207,7 +207,7 @@
     <string name="settings">Settings</string>
     <string name="edit">Edit</string>
     <string name="share">Share</string>
-    <string name="add_profile">Add Profile</string>
+    <string name="add_profile">Add server</string>
     <string name="select_profile">Select Profile</string>
     <string name="action_socks" translatable="false">SOCKS</string>
     <string name="action_http" translatable="false">HTTP</string>
@@ -240,7 +240,7 @@
     <string name="action_export_file">Export to file</string>
     <string name="action_export_clipboard">Export to Clipboard</string>
     <string name="action_export">Export</string>
-    <string name="action_import">Import from Clipboard</string>
+    <string name="action_import">Paste link from clipboard</string>
     <string name="action_import_file">Import from file</string>
     <string name="action_export_msg">Successfully export!</string>
     <string name="action_export_err">Failed to export.</string>
@@ -330,7 +330,7 @@
     <string name="connection_test_tcp_ping_unavailable">TCPing unavailable</string>
     <string name="connection_test_icmp_ping" translatable="false">ICMPing</string>
     <string name="connection_test_icmp_ping_unavailable">ICMPing unavailable</string>
-    <string name="connection_test_url_test" translatable="false">URL Test</string>
+    <string name="connection_test_url_test" translatable="false">Check ping</string>
     <string name="connection_test_domain_not_found">Domain not found</string>
     <string name="connection_test_refused">Connection refused</string>
     <string name="connection_test_unreachable">Unreachable</string>
@@ -559,7 +559,7 @@
     <string name="ech_config">ECH Config</string>
     <string name="http_upgrade_host">HTTPUpgrade Host</string>
     <string name="http_upgrade_path">HTTPUpgrade Path</string>
-    <string name="update_current_subscription">Update current Group\'s subscription</string>
+    <string name="update_current_subscription">Update subscription</string>
     <string name="group_not_subscription">Group type is not subscription</string>
     <string name="allow_insecure_on_request_sum">Disable certificate checking when updating
         subscriptions</string>
@@ -587,8 +587,15 @@
     <string name="p3r_status_connected">Connected</string>
     <string name="p3r_status_connecting">Connecting…</string>
     <string name="p3r_status_stopping">Disconnecting…</string>
-    <string name="p3r_no_server">No server selected</string>
+    <string name="p3r_no_server">No server selected — tap “+” at the top</string>
     <string name="p3r_rule_ai">P3R: AI and Google via VPN</string>
     <string name="p3r_rule_ru_sites">P3R: Russian sites directly</string>
     <string name="p3r_rule_ru_ip">P3R: Russian IPs directly</string>
+    <string name="p3r_help_title">How to use</string>
+    <string name="p3r_help_summary">In short: how to add a server and connect</string>
+    <string name="p3r_help_ok">Got it</string>
+    <string name="p3r_advanced">Advanced settings</string>
+    <string name="p3r_advanced_summary">Show every option: DNS, ports, MTU, log and tools. Usually not needed</string>
+    <string name="p3r_bypass_lan_summary">Router, printer and TV in your Wi-Fi network go without VPN</string>
+    <string name="p3r_help_text">1. Add a server. Copy a server or subscription link, then on the “Servers” screen tap “+” at the top → “Paste link from clipboard”. Or “+” → “Scan QR code”.\n\n2. Choose a server — just tap it in the list. The flag shows its country.\n\n3. Tap the big CONNECT button. The first time Android asks for VPN permission — tap “OK”.\n\nUseful:\n• Which server is faster: ⋮ menu at the top → “Check ping”.\n• Update subscription: ⋮ → “Update subscription”.\n• Russian sites go directly, AI, Google and YouTube go through VPN. Change it: ☰ menu → “Rules”.\n• VPN only for some apps: ☰ → “Settings” → “Choose apps for VPN”.\n• Everything else: ☰ → “Settings” → “Advanced settings”.</string>
 </resources>

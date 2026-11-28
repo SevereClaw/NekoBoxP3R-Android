@@ -15,15 +15,15 @@
 <string name="action_export_err">Не удалось экспортировать.</string>
 <string name="action_export_file">Экспорт в файл</string>
 <string name="action_export_msg">Успешно экспортировано!</string>
-<string name="action_import">Импорт из буфера обмена</string>
+<string name="action_import">Вставить ссылку из буфера</string>
 <string name="action_import_err">Не удалось импортировать.</string>
 <string name="action_import_file">Импортировать из файла</string>
 <string name="action_import_msg">Успешно импортировано!</string>
 <string name="action_learn_more">УЗНАТЬ БОЛЬШЕ</string>
 <string name="action_switch">Переключить</string>
-<string name="add_profile">Добавить профиль</string>
+<string name="add_profile">Добавить сервер</string>
 <string name="add_profile_methods_manual_settings">Ручные настройки</string>
-<string name="add_profile_methods_scan_qr_code">Отсканировать QR-код</string>
+<string name="add_profile_methods_scan_qr_code">Сканировать QR-код</string>
 <string name="ads">Реклама</string>
 <string name="allow_access">Разрешить подключения из локальной сети</string>
 <string name="allow_access_sum">Привязать входящие серверы к 0.0.0.0</string>
@@ -45,7 +45,7 @@
 <string name="apps">Приложения</string>
 <string name="apps_message">%d приложений</string>
 <string name="auto">Авто</string>
-<string name="auto_connect">Автоматическое подключение</string>
+<string name="auto_connect">Подключаться при запуске</string>
 <string name="auto_connect_summary">Включить прокси при запуске/обновлении приложения, если он был запущен до этого</string>
 <string name="auto_select_proxy_apps">Автоматический выбор прокси-приложений</string>
 <string name="auto_select_proxy_apps_message">Автоматический выбор прокси-приложений приведет к очистке текущего выбора.</string>
@@ -69,7 +69,7 @@
 <string name="bypass_lan_in_core">Обход LAN в ядре</string>
 <string name="cag_dns">Настройки DNS</string>
 <string name="cag_misc">Прочие настройки</string>
-<string name="cag_route">Настройки маршрута</string>
+<string name="cag_route">Маршрутизация</string>
 <string name="cag_ws">Настройки WebSocket</string>
 <string name="certificates">Сертификаты</string>
 <string name="chain_settings">Настройки цепочки</string>
@@ -107,7 +107,7 @@
 <string name="connection_test_timeout">Тайм-аут</string>
 <string name="connection_test_unreachable">Недоступен</string>
 <string name="connection_test_url">URL-адрес проверки подключения</string>
-<string name="connection_test_url_test">URL Тест</string>
+<string name="connection_test_url_test">Проверить пинг</string>
 <string name="copy">Копировать</string>
 <string name="copy_toast_msg">Ссылка скопирована в буфер обмена.</string>
 <string name="create_shortcut">Создать ярлык</string>
@@ -165,7 +165,7 @@
 <string name="force_resolve_sum">При обновлении преобразовать все доменные имена в IP-адреса. Хост и SNI будут добавлены автоматически, если это возможно</string>
 <string name="forward_success">Прокси запустился.</string>
 <string name="front_proxy">Прямой прокси</string>
-<string name="general_settings">Настройки приложения</string>
+<string name="general_settings">Основное</string>
 <string name="generating">Создание…</string>
 <string name="github">Исходный код</string>
 <string name="global_allow_insecure">Всегда разрешать небезопасные</string>
@@ -243,12 +243,12 @@
 <string name="material_clock_toggle_content_description">Выберите AM (до полудня) или PM (после полудня)</string>
 <string name="material_timepicker_am">AM</string>
 <string name="material_timepicker_pm">PM</string>
-<string name="menu_about">О приложении</string>
-<string name="menu_configuration">Конфигурация</string>
+<string name="menu_about">О программе</string>
+<string name="menu_configuration">Серверы</string>
 <string name="menu_dashboard">Панель sing-box</string>
-<string name="menu_group">Группы</string>
+<string name="menu_group">Подписки и группы</string>
 <string name="menu_log">Журналы</string>
-<string name="menu_route">Маршруты</string>
+<string name="menu_route">Правила: что идёт через VPN</string>
 <string name="menu_tools">Инструменты</string>
 <string name="menu_traffic">Трафик</string>
 <string name="metered">Подсказка о соединении с лимитным тарифным планом</string>
@@ -337,8 +337,8 @@
 <string name="protocol_param">Параметры протокола</string>
 <string name="protocol_settings">Настройки протокола</string>
 <string name="protocol_version">Версия протокола</string>
-<string name="proxied_apps">Режим VPN для приложений</string>
-<string name="proxied_apps_summary">Настроить режим VPN для выбранных приложений</string>
+<string name="proxied_apps">Выбрать приложения для VPN</string>
+<string name="proxied_apps_summary">Например, через VPN только браузер и Telegram, остальное — напрямую</string>
 <string name="proxy_cat">Настройки сервера</string>
 <string name="proxy_chain">Прокси-цепочка</string>
 <string name="quick_toggle">Переключить</string>
@@ -370,7 +370,7 @@
 <string name="route_opt_block_ads">Блокировать рекламу</string>
 <string name="route_opt_block_analysis">Блокировать аналитику</string>
 <string name="route_opt_block_quic">Блокировать QUIC</string>
-<string name="route_opt_bypass_lan">Обход LAN</string>
+<string name="route_opt_bypass_lan">Домашняя сеть напрямую</string>
 <string name="route_play_store">Правило Play Store для %s</string>
 <string name="route_profile">Выбрать профиль…</string>
 <string name="route_proxy">Прокси</string>
@@ -390,7 +390,7 @@
 <string name="server_address">Сервер</string>
 <string name="server_port">Удаленный порт</string>
 <string name="service_failed">Не удалось:</string>
-<string name="service_mode">Сервисный режим</string>
+<string name="service_mode">Режим работы</string>
 <string name="service_mode_proxy">Только прокси</string>
 <string name="service_proxy">Прокси-сервис</string>
 <string name="service_subscription">Служба обновления подписки</string>
@@ -461,7 +461,7 @@
 <string name="undo">Отменить</string>
 <string name="unsaved_changes_prompt">Есть несохраненные изменения. Сохранить?</string>
 <string name="update_all_subscription">Обновить все подписки</string>
-<string name="update_current_subscription">Обновить подписку текущей группы</string>
+<string name="update_current_subscription">Обновить подписку</string>
 <string name="update_dialog_message">Текущая версия: %1$s\nДоступная версия: %2$s\nХотите загрузить её?</string>
 <string name="update_dialog_title">Доступна новая версия</string>
 <string name="update_settings">Обновить настройки</string>
@@ -499,8 +499,15 @@
     <string name="p3r_status_connected">Подключено</string>
     <string name="p3r_status_connecting">Подключение…</string>
     <string name="p3r_status_stopping">Отключение…</string>
-    <string name="p3r_no_server">Сервер не выбран</string>
+    <string name="p3r_no_server">Сервер не выбран — нажмите «+» вверху</string>
     <string name="p3r_rule_ai">P3R: ИИ и Google через VPN</string>
     <string name="p3r_rule_ru_sites">P3R: Российские сайты напрямую</string>
     <string name="p3r_rule_ru_ip">P3R: Российские IP напрямую</string>
+    <string name="p3r_help_title">Как пользоваться</string>
+    <string name="p3r_help_summary">Коротко: как добавить сервер и подключиться</string>
+    <string name="p3r_help_ok">Понятно</string>
+    <string name="p3r_advanced">Расширенные настройки</string>
+    <string name="p3r_advanced_summary">Показать все параметры: DNS, порты, MTU, журнал и инструменты. Обычно не нужны</string>
+    <string name="p3r_bypass_lan_summary">Роутер, принтер и телевизор в вашей Wi-Fi сети — без VPN</string>
+    <string name="p3r_help_text">1. Добавьте сервер. Скопируйте ссылку на сервер или подписку, затем на экране «Серверы» нажмите «+» вверху → «Вставить ссылку из буфера». Или «+» → «Сканировать QR-код».\n\n2. Выберите сервер — просто нажмите на него в списке. Флаг слева показывает страну.\n\n3. Нажмите большую кнопку ПОДКЛЮЧИТЬСЯ. В первый раз Android спросит разрешение на VPN — нажмите «ОК».\n\nПолезное:\n• Какой сервер быстрее: меню ⋮ вверху → «Проверить пинг».\n• Обновить подписку: ⋮ → «Обновить подписку».\n• Российские сайты и так открываются напрямую, а ИИ, Google и YouTube — через VPN. Поменять: меню ☰ → «Правила».\n• VPN только для некоторых приложений: ☰ → «Настройки» → «Выбрать приложения для VPN».\n• Всё остальное: ☰ → «Настройки» → «Расширенные настройки».</string>
 </resources>

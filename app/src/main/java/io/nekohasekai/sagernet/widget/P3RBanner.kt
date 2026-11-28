@@ -20,6 +20,7 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProfileManager
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
+import io.nekohasekai.sagernet.utils.P3RFlags
 
 /**
  * NekoBoxP3R: banner above the server list — dark blue gradient with a slanted cyan stripe,
@@ -132,7 +133,7 @@ class P3RBanner @JvmOverloads constructor(
         val noServer = context.getString(R.string.p3r_no_server)
         runOnDefaultDispatcher {
             val name = try {
-                ProfileManager.getProfile(DataStore.selectedProxy)?.displayName()
+                ProfileManager.getProfile(DataStore.selectedProxy)?.displayName()?.let { P3RFlags.withFlag(it) }
             } catch (e: Exception) {
                 null
             }

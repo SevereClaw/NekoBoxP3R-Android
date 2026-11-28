@@ -41,6 +41,8 @@ import io.nekohasekai.sagernet.GroupType
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.widget.P3RBanner
+import io.nekohasekai.sagernet.utils.P3RFlags
+import io.nekohasekai.sagernet.utils.P3RSimpleMode
 import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.aidl.TrafficData
 import io.nekohasekai.sagernet.bg.BaseService
@@ -179,6 +181,7 @@ class ConfigurationFragment @JvmOverloads constructor(
         if (!select) {
             toolbar.inflateMenu(R.menu.add_profile_menu)
             toolbar.setOnMenuItemClickListener(this)
+            P3RSimpleMode.applyToProfileMenu(toolbar.menu)
         } else {
             toolbar.setTitle(titleRes)
             toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
@@ -1569,7 +1572,8 @@ class ConfigurationFragment @JvmOverloads constructor(
                     }
                 }
 
-                profileName.text = proxyEntity.displayName()
+                // NekoBoxP3R: country flag in front of the server name
+                profileName.text = P3RFlags.withFlag(proxyEntity.displayName())
                 profileType.text = proxyEntity.displayType()
                 profileType.setTextColor(requireContext().getProtocolColor(proxyEntity.type))
 
@@ -1657,6 +1661,8 @@ class ConfigurationFragment @JvmOverloads constructor(
                 proxyEntity.nekoBean?.apply {
                     shareLayout.isGone = true
                 }
+                // NekoBoxP3R: simple mode — fewer buttons on a server card
+                if (!DataStore.p3rAdvanced) shareLayout.isGone = true
 
                 runOnDefaultDispatcher {
                     val selected = (selectedItem?.id ?: DataStore.selectedProxy) == proxyEntity.id

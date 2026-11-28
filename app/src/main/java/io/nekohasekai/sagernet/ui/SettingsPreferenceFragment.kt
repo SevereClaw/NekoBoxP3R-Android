@@ -15,6 +15,7 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.ktx.*
+import io.nekohasekai.sagernet.utils.P3RSimpleMode
 import io.nekohasekai.sagernet.utils.Theme
 import moe.matsuri.nb4a.ui.*
 
@@ -168,6 +169,18 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         tunImplementation.onPreferenceChangeListener = reloadListener
         acquireWakeLock.onPreferenceChangeListener = reloadListener
         globalCustomConfig.onPreferenceChangeListener = reloadListener
+
+        // NekoBoxP3R: help and simple / advanced mode
+        findPreference<Preference>(P3RSimpleMode.KEY_HELP)?.setOnPreferenceClickListener {
+            P3RSimpleMode.showHelp(requireContext())
+            true
+        }
+        findPreference<SwitchPreference>(P3RSimpleMode.KEY_ADVANCED)?.setOnPreferenceChangeListener { _, _ ->
+            // rebuild the screen (and the side menu) with the new set of settings
+            view?.post { activity?.let { ActivityCompat.recreate(it) } }
+            true
+        }
+        P3RSimpleMode.applyToSettings(this)
     }
 
     override fun onResume() {
