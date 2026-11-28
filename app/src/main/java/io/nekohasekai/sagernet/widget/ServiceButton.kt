@@ -107,6 +107,10 @@ class ServiceButton @JvmOverloads constructor(
         return drawableState
     }
 
+    // NekoBoxP3R: the big skewed button in P3RBanner replaces this FAB, so it never shows up
+    override fun show() {}
+    override fun show(listener: FloatingActionButton.OnVisibilityChangedListener?) {}
+
     fun changeState(state: BaseService.State, previousState: BaseService.State, animate: Boolean) {
         when (state) {
             BaseService.State.Connecting -> changeState(iconConnecting, animate)

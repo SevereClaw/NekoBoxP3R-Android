@@ -472,6 +472,60 @@
         <item name="primaryOrTextPrimary">?android:textColorPrimary</item>
     </style>
 
+    <!-- NekoBoxP3R: Persona 3 theme (always dark) -->
+    <style name="Theme.SagerNet.P3R">
+        <item name="colorPrimary">@color/p3r_panel</item>
+        <item name="colorPrimaryDark">@color/p3r_ink</item>
+        <item name="colorAccent">@color/p3r_cyan</item>
+        <item name="colorMaterial100">@color/p3r_cyan</item>
+        <item name="colorMaterial300">@color/p3r_blue</item>
+        <item name="colorSecondary">@color/p3r_cyan</item>
+        <item name="colorOnSecondary">@color/p3r_ink</item>
+        <item name="colorSurface">@color/p3r_navy_card</item>
+        <item name="colorOnSurface">@color/p3r_white</item>
+        <item name="android:colorBackground">@color/p3r_navy_list</item>
+        <item name="android:windowBackground">@color/p3r_navy_list</item>
+        <item name="android:textColorPrimary">@color/p3r_white</item>
+        <item name="android:textColorSecondary">@color/p3r_text_dim</item>
+        <item name="android:statusBarColor">@color/p3r_ink</item>
+        <item name="android:navigationBarColor">@color/p3r_ink</item>
+        <item name="fabColorBackground">@color/p3r_cyan</item>
+        <item name="selectedColorPrimary">@color/p3r_cyan</item>
+        <item name="itemShapeFillColor">@color/p3r_blue</item>
+        <item name="tabIndicatorColor">@color/p3r_cyan</item>
+        <item name="tabSelectedTextColor">@color/p3r_cyan</item>
+        <item name="accentOrTextSecondary">@color/p3r_cyan</item>
+        <item name="accentOrTextPrimary">@color/p3r_cyan</item>
+        <item name="primaryOrTextSecondary">@color/p3r_cyan</item>
+        <item name="primaryOrTextPrimary">@color/p3r_cyan</item>
+    </style>
+
+    <style name="Theme.SagerNet.Dialog.P3R">
+        <item name="colorPrimary">@color/p3r_panel</item>
+        <item name="colorPrimaryDark">@color/p3r_ink</item>
+        <item name="colorAccent">@color/p3r_cyan</item>
+        <item name="colorMaterial100">@color/p3r_cyan</item>
+        <item name="colorMaterial300">@color/p3r_blue</item>
+        <item name="colorSecondary">@color/p3r_cyan</item>
+        <item name="colorOnSecondary">@color/p3r_ink</item>
+        <item name="colorSurface">@color/p3r_navy_card</item>
+        <item name="colorOnSurface">@color/p3r_white</item>
+        <item name="android:colorBackground">@color/p3r_navy_list</item>
+        <item name="android:textColorPrimary">@color/p3r_white</item>
+        <item name="android:textColorSecondary">@color/p3r_text_dim</item>
+        <item name="android:statusBarColor">@color/p3r_ink</item>
+        <item name="android:navigationBarColor">@color/p3r_ink</item>
+        <item name="fabColorBackground">@color/p3r_cyan</item>
+        <item name="selectedColorPrimary">@color/p3r_cyan</item>
+        <item name="itemShapeFillColor">@color/p3r_blue</item>
+        <item name="tabIndicatorColor">@color/p3r_cyan</item>
+        <item name="tabSelectedTextColor">@color/p3r_cyan</item>
+        <item name="accentOrTextSecondary">@color/p3r_cyan</item>
+        <item name="accentOrTextPrimary">@color/p3r_cyan</item>
+        <item name="primaryOrTextSecondary">@color/p3r_cyan</item>
+        <item name="primaryOrTextPrimary">@color/p3r_cyan</item>
+    </style>
+
     <style name="Theme.Start" parent="Theme.MaterialComponents.DayNight">
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="colorPrimary">@android:color/transparent</item>

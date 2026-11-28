@@ -40,6 +40,7 @@ import io.nekohasekai.sagernet.GroupOrder
 import io.nekohasekai.sagernet.GroupType
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
+import io.nekohasekai.sagernet.widget.P3RBanner
 import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.aidl.TrafficData
 import io.nekohasekai.sagernet.bg.BaseService
@@ -241,6 +242,47 @@ class ConfigurationFragment @JvmOverloads constructor(
         }
 
         DataStore.profileCacheStore.registerChangeListener(this)
+
+        setupP3RBanner(view)
+    }
+
+    // NekoBoxP3R: big skewed connect button above the server list
+    private var p3rListener: ((BaseService.State, Boolean) -> Unit)? = null
+
+    private fun setupP3RBanner(view: View) {
+        val banner = view.findViewById<P3RBanner>(R.id.p3r_banner) ?: return
+        val main = activity as? MainActivity
+        if (select || main == null) {
+            banner.visibility = View.GONE
+            return
+        }
+        banner.visibility = View.VISIBLE
+        banner.button.setOnClickListener { main.toggleService() }
+        val listener: (BaseService.State, Boolean) -> Unit = { state, animate ->
+            banner.setState(state, animate)
+            banner.refreshStatus(state)
+        }
+        p3rListener = listener
+        main.p3rStateListener = listener
+        banner.setState(DataStore.serviceState, false)
+        banner.refreshStatus(DataStore.serviceState)
+        if (!p3rIntroShown) {
+            p3rIntroShown = true
+            banner.playIntro()
+        }
+    }
+
+    override fun onDestroyView() {
+        val main = activity as? MainActivity
+        if (main != null && p3rListener != null && main.p3rStateListener === p3rListener) {
+            main.p3rStateListener = null
+        }
+        p3rListener = null
+        super.onDestroyView()
+    }
+
+    companion object {
+        private var p3rIntroShown = false
     }
 
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {

@@ -1,101 +1,41 @@
-# NekoBox for Android
+# NekoBoxP3R для Android
 
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
-[![Releases](https://img.shields.io/github/v/release/MatsuriDayo/NekoBoxForAndroid)](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange.svg)](https://www.gnu.org/licenses/gpl-3.0)
+Телефонная версия [NekoBoxP3R](https://github.com/SevereClaw/NekoBoxP3R): тема **Persona 3**, большая кнопка
+подключения и те же правила маршрутизации, что на ПК. Основа — [NekoBox for Android](https://github.com/MatsuriDayo/NekoBoxForAndroid) 1.4.2
+(ядро sing-box).
 
-sing-box / universal proxy toolchain for Android.
+## Скачать
+[Releases](https://github.com/SevereClaw/NekoBoxP3R-Android/releases/latest). Почти всем телефонам подходит файл с
+**arm64-v8a** в названии. Старым 32-битным — armeabi-v7a, x86/x86_64 — для эмуляторов.
 
-一款使用 sing-box 的 Android 通用代理软件.
+Приложение ставится рядом с обычным NekoBox (своё имя пакета `com.severeclaw.nekoboxp3r`) и не мешает ему.
 
-## 下载 / Downloads
+## Что есть в версии 1.0.0
+- **Тема Persona 3** включена по умолчанию: тёмно-синий фон, голубые акценты, всегда тёмная.
+  Переключение: Настройки → Тема (последний, голубой кружок).
+- **Большая скошенная кнопка ПОДКЛЮЧИТЬСЯ / ОТКЛЮЧИТЬСЯ** над списком серверов, со вспышкой при смене состояния и
+  выездом баннера при запуске. Под кнопкой — состояние и выбранный сервер.
+- **Правила как на ПК** (экран «Маршруты», включены сразу, их можно выключить или изменить):
+  - «P3R: ИИ и Google через VPN» — Gemini, ChatGPT, Claude, Perplexity, Copilot, Grok и весь Google с YouTube всегда через сервер;
+  - «P3R: Российские сайты напрямую» — .ru / .su / .рф, Госуслуги, банки, Яндекс, VK, Mail.ru, маркетплейсы;
+  - «P3R: Российские IP напрямую».
+- Свой значок и название **NekoBoxP3R**, проверка обновлений (О программе) смотрит Releases этого репозитория.
 
-[![GitHub All Releases](https://img.shields.io/github/downloads/Matsuridayo/NekoBoxForAndroid/total?label=downloads-total&logo=github&style=flat-square)](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+## Чем заменены функции ПК-версии
+| ПК | Android |
+|---|---|
+| Kill switch через брандмауэр | Настройки Android → VPN → NekoBoxP3R → «Постоянная VPN» + «Блокировать соединения без VPN» |
+| «Программы и VPN» | Настройки → «Режим VPN для приложений» (встроено) |
+| Трей и горячая клавиша | Плитка в шторке быстрых настроек и ярлыки на значке приложения |
+| VPN без UAC | Не нужен: Android спрашивает разрешение один раз |
 
-[GitHub Releases 下载](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+## Сборка
+Каждый push в `main` собирает APK в GitHub Actions и публикует релиз `v<VERSION_NAME>` из `nb4a.properties`.
+Локально: Android SDK + NDK 25.0.8775105, Go ≥ 1.25, затем `./run lib core` и `./gradlew app:assembleOssRelease`.
 
-**Google Play 版本自 2024 年 5 月起已被第三方控制，为非开源版本，请不要下载。**
+Ключ подписи хранится только в секретах репозитория (Settings → Secrets and variables → Actions):
+`KEYSTORE_BASE64`, `KEYSTORE_PASS`, `ALIAS_NAME`, `ALIAS_PASS`. С ним подпись не меняется между версиями и
+обновление ставится поверх. Без секретов сборка подписывается временным ключом и релиз помечается как пре-релиз.
 
-**The Google Play version has been controlled by a third party since May 2024 and is a non-open
-source version. Please do not download it.**
-
-## 更新日志 & Telegram 发布频道 / Changelog & Telegram Channel
-
-https://t.me/Matsuridayo
-
-## 项目主页 & 文档 / Homepage & Documents
-
-https://matsuridayo.github.io
-
-## 支持的代理协议 / Supported Proxy Protocols
-
-* SOCKS (4/4a/5)
-* HTTP(S)
-* SSH
-* Shadowsocks
-* VMess
-* Trojan
-* VLESS
-* AnyTLS
-* ShadowTLS
-* TUIC
-* Hysteria 1/2
-* WireGuard
-* Trojan-Go (trojan-go-plugin)
-* NaïveProxy (naive-plugin)
-* Mieru (mieru-plugin)
-
-请到[这里](https://matsuridayo.github.io/nb4a-plugin/)下载插件以获得完整的代理支持.
-
-Please visit [here](https://matsuridayo.github.io/nb4a-plugin/) to download plugins for full proxy
-supports.
-
-## 支持的订阅格式 / Supported Subscription Format
-
-* 一些广泛使用的格式 (如 Shadowsocks, ClashMeta 和 v2rayN)
-* sing-box 出站
-
-仅支持解析出站，即节点。分流规则等信息会被忽略。
-
-* Some widely used formats (like Shadowsocks, ClashMeta and v2rayN)
-* sing-box outbound
-
-Only resolving outbound, i.e. nodes, is supported. Information such as diversion rules are ignored.
-
-## 捐助 / Donate
-
-<details>
-
-如果这个项目对您有帮助, 可以通过捐赠的方式帮助我们维持这个项目.
-
-捐赠满等额 50 USD 可以在「[捐赠榜](https://mtrdnt.pages.dev/donation_list)」显示头像, 如果您未被添加到这里,
-欢迎联系我们补充.
-
-Donations of 50 USD or more can display your avatar on
-the [Donation List](https://mtrdnt.pages.dev/donation_list). If you are not added here, please
-contact us to add it.
-
-USDT TRC20
-
-`TRhnA7SXE5Sap5gSG3ijxRmdYFiD4KRhPs`
-
-XMR
-
-`49bwESYQjoRL3xmvTcjZKHEKaiGywjLYVQJMUv79bXonGiyDCs8AzE3KiGW2ytTybBCpWJUvov8SjZZEGg66a4e59GXa6k5`
-
-</details>
-
-## Credits
-
-Core:
-
-- [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
-
-Android GUI:
-
-- [shadowsocks/shadowsocks-android](https://github.com/shadowsocks/shadowsocks-android)
-- [SagerNet/SagerNet](https://github.com/SagerNet/SagerNet)
-
-Web Dashboard:
-
-- [Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
+## Лицензия
+GPLv3, как у NekoBox for Android. Оригинальный README — в истории репозитория (первый коммит).

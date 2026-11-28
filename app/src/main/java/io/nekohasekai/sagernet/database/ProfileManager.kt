@@ -185,6 +185,7 @@ object ProfileManager {
         var rules = SagerDatabase.rulesDao.allRules()
         if (rules.isEmpty() && !DataStore.rulesFirstCreate) {
             DataStore.rulesFirstCreate = true
+            P3RRules.createDefaults()
             createRule(
                 RuleEntity(
                     name = app.getString(R.string.route_opt_block_quic),
@@ -204,7 +205,7 @@ object ProfileManager {
             if (Locale.getDefault().country != Locale.CHINA.country) {
                 // 非中文用户
                 fuckedCountry += "ir:Iran"
-                fuckedCountry += "ru:Russia"
+                // NekoBoxP3R: Russia is covered by P3RRules ("Russian sites directly")
             }
             for (c in fuckedCountry) {
                 val country = c.substringBefore(":")

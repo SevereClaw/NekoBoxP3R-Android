@@ -12,6 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
+    <!-- NekoBoxP3R: big connect button above the server list -->
+    <io.nekohasekai.sagernet.widget.P3RBanner
+        android:id="@+id/p3r_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="4dp"
+        android:visibility="gone" />
+
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/group_tab"
         android:layout_width="match_parent"

@@ -48,6 +48,7 @@ import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.parseProxies
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
+import io.nekohasekai.sagernet.ktx.runOnMainDispatcher
 import moe.matsuri.nb4a.utils.Util
 
 class MainActivity : ThemedActivity(),
@@ -62,7 +63,11 @@ class MainActivity : ThemedActivity(),
         super.onCreate(savedInstanceState)
 
         binding = LayoutMainBinding.inflate(layoutInflater)
-        binding.fab.initProgress(binding.fabProgress)
+        // NekoBoxP3R: the FAB is hidden (P3RBanner has the big button), keep its progress off screen
+        binding.fab.initProgress(
+            com.google.android.material.progressindicator.CircularProgressIndicator(this)
+        )
+        binding.fabProgress.visibility = android.view.View.GONE
         if (themeResId !in intArrayOf(
                 R.style.Theme_SagerNet_Black
             )
@@ -86,11 +91,7 @@ class MainActivity : ThemedActivity(),
             }
         }
 
-        binding.fab.setOnClickListener {
-            if (DataStore.serviceState.canStop) SagerNet.stopService() else connect.launch(
-                null
-            )
-        }
+        binding.fab.setOnClickListener { toggleService() }
         binding.stats.setOnClickListener { if (DataStore.serviceState.connected) binding.stats.testConnection() }
 
         setContentView(binding.root)
@@ -104,6 +105,16 @@ class MainActivity : ThemedActivity(),
         }
 
         refreshNavMenu(DataStore.enableClashAPI)
+
+        // NekoBoxP3R: create the default P3R route rules on the first start,
+        // not only when the "Route" screen is opened
+        runOnDefaultDispatcher {
+            try {
+                ProfileManager.getRules()
+            } catch (e: Exception) {
+                io.nekohasekai.sagernet.ktx.Logs.w(e)
+            }
+        }
 
         // sdk 33 notification
         if (Build.VERSION.SDK_INT >= 33) {
@@ -362,9 +373,11 @@ class MainActivity : ThemedActivity(),
         msg: String? = null,
         animate: Boolean = false,
     ) {
+        val previous = DataStore.serviceState
         DataStore.serviceState = state
 
-        binding.fab.changeState(state, DataStore.serviceState, animate)
+        binding.fab.changeState(state, previous, animate)
+        p3rStateListener?.invoke(state, animate)
         binding.stats.changeState(state)
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
     }
@@ -423,8 +436,19 @@ class MainActivity : ThemedActivity(),
         }
     }
 
+    // NekoBoxP3R: big connect button (P3RBanner in ConfigurationFragment)
+    var p3rStateListener: ((BaseService.State, Boolean) -> Unit)? = null
+
+    fun toggleService() {
+        if (DataStore.serviceState.canStop) SagerNet.stopService() else connect.launch(null)
+    }
+
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {
         when (key) {
+            Key.PROFILE_ID -> runOnMainDispatcher {
+                p3rStateListener?.invoke(DataStore.serviceState, false)
+            }
+
             Key.SERVICE_MODE -> onBinderDied()
             Key.PROXY_APPS, Key.BYPASS_MODE, Key.INDIVIDUAL -> {
                 if (DataStore.serviceState.canStop) {
