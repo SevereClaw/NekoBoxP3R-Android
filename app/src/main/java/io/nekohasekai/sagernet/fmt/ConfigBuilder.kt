@@ -63,6 +63,9 @@ fun buildConfig(
     proxy: ProxyEntity, forTest: Boolean = false, forExport: Boolean = false
 ): ConfigBuildResult {
 
+    // NekoBoxP3R: Chinese "direct DNS" makes every site time out from Russia
+    io.nekohasekai.sagernet.database.P3RDns.migrate()
+
     if (proxy.type == TYPE_CONFIG) {
         val bean = proxy.requireBean() as ConfigBean
         if (bean.type == 0) {

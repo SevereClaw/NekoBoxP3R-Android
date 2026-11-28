@@ -117,6 +117,7 @@ class MainActivity : ThemedActivity(),
         // not only when the "Route" screen is opened
         runOnDefaultDispatcher {
             try {
+                io.nekohasekai.sagernet.database.P3RDns.migrate()
                 ProfileManager.getRules()
             } catch (e: Exception) {
                 io.nekohasekai.sagernet.ktx.Logs.w(e)
