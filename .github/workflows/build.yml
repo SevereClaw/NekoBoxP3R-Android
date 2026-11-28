@@ -41,7 +41,8 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v5
         with:
-          go-version: ^1.25
+          # 1.27+ refuses gomobile's go.mod (removed GODEBUG gotypesalias=0)
+          go-version: "1.25"
           cache: false
 
       - name: Install Android NDK

@@ -31,7 +31,7 @@
 
 ## Сборка
 Каждый push в `main` собирает APK в GitHub Actions и публикует релиз `v<VERSION_NAME>` из `nb4a.properties`.
-Локально: Android SDK + NDK 25.0.8775105, Go ≥ 1.25, затем `./run lib core` и `./gradlew app:assembleOssRelease`.
+Локально: Android SDK + NDK 25.0.8775105, Go 1.25, затем `./run lib core` и `./gradlew app:assembleOssRelease`.
 
 Ключ подписи хранится только в секретах репозитория (Settings → Secrets and variables → Actions):
 `KEYSTORE_BASE64`, `KEYSTORE_PASS`, `ALIAS_NAME`, `ALIAS_PASS`. С ним подпись не меняется между версиями и
