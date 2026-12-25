@@ -204,6 +204,12 @@
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/inbound_settings">
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_action_lock_open"
+            app:key="p3rLocalProxy"
+            app:summary="@string/p3r_local_proxy_summary"
+            app:title="@string/p3r_local_proxy" />
         <EditTextPreference
             app:icon="@drawable/ic_maps_directions_boat"
             app:key="mixedPort"

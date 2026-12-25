@@ -1,6 +1,7 @@
 package io.nekohasekai.sagernet.database
 
 import android.os.Binder
+import android.os.Build
 import androidx.preference.PreferenceDataStore
 import io.nekohasekai.sagernet.CONNECTION_TEST_URL
 import io.nekohasekai.sagernet.GroupType
@@ -132,6 +133,14 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var mixedPort: Int
         get() = getLocalPort(Key.MIXED_PORT, 2080)
         set(value) = saveLocalPort(Key.MIXED_PORT, value)
+
+    // NekoBoxP3R: the SOCKS/HTTP port has no password, so any app on the phone (even one excluded
+    // from the VPN) could use it to reach the server and learn its IP. In VPN mode it stays closed
+    // unless the user turned on something that cannot work without it.
+    var localProxy by configurationStore.boolean(Key.LOCAL_PROXY)
+    val localProxyOpen: Boolean
+        get() = serviceMode != Key.MODE_VPN || localProxy || allowAccess ||
+                (appendHttpProxy && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
 
     fun initGlobal() {
         if (configurationStore.getString(Key.MIXED_PORT) == null) {

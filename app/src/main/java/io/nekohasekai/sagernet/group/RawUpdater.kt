@@ -57,8 +57,12 @@ object RawUpdater : GroupUpdater() {
         } else {
 
             val response = Libcore.newHttpClient().apply {
-                trySocks5(DataStore.mixedPort)
-                tryH3Direct()
+                if (DataStore.localProxyOpen) {
+                    trySocks5(DataStore.mixedPort)
+                    tryH3Direct()
+                } else if (!DataStore.serviceState.connected) {
+                    tryH3Direct()
+                } // else: a plain request, this app is always inside its own VPN
                 when (DataStore.appTLSVersion) {
                     "1.3" -> restrictedTLS()
                 }

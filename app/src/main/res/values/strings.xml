@@ -596,6 +596,8 @@
     <string name="p3r_help_ok">Got it</string>
     <string name="p3r_advanced">Advanced settings</string>
     <string name="p3r_advanced_summary">Show every option: DNS, ports, MTU, log and tools. Usually not needed</string>
+    <string name="p3r_local_proxy">Local proxy for other apps</string>
+    <string name="p3r_local_proxy_summary">Opens a SOCKS/HTTP port without a password: any app on the phone can use it and learn your server\'s IP. The port is also open in “Proxy only” mode, with “Append HTTP Proxy to VPN” and with LAN connections allowed</string>
     <string name="p3r_bypass_lan_summary">Router, printer and TV in your Wi-Fi network go without VPN</string>
     <string name="p3r_help_text">1. Add a server. Copy a server or subscription link, then on the “Servers” screen tap “+” at the top → “Paste link from clipboard”. Or “+” → “Scan QR code”.\n\n2. Choose a server — just tap it in the list. The flag shows its country.\n\n3. Tap the big CONNECT button. The first time Android asks for VPN permission — tap “OK”.\n\nUseful:\n• Which server is faster: ⋮ menu at the top → “Check ping”.\n• Update subscription: ⋮ → “Update subscription”.\n• Russian sites go directly, AI, Google and YouTube go through VPN. Change it: ☰ menu → “Rules”.\n• VPN only for some apps: ☰ → “Settings” → “Choose apps for VPN”.\n• Everything else: ☰ → “Settings” → “Advanced settings”.</string>
 </resources>
