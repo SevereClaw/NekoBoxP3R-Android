@@ -75,7 +75,8 @@ jobs:
           key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
 
       # The signing key lives only in repository secrets (Settings -> Secrets and variables -> Actions):
-      #   KEYSTORE_BASE64 (release.keystore in base64), KEYSTORE_PASS, ALIAS_NAME, ALIAS_PASS.
+      #   KEYSTORE_BASE64 (the .pfx / .keystore file in base64) and KEYSTORE_PASS.
+      #   ALIAS_NAME and ALIAS_PASS are optional: by default the first key and the same password are used.
       # Without them the APK is signed with a throwaway key and the release is marked as a pre-release.
       - name: Signing key
         env:
@@ -85,11 +86,26 @@ jobs:
           SECRET_ALIAS_PASS: ${{ secrets.ALIAS_PASS }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
-            echo "::add-mask::$SECRET_KEYSTORE_PASS"
-            echo "KEYSTORE_PASS=$SECRET_KEYSTORE_PASS" >> $GITHUB_ENV
-            echo "ALIAS_NAME=$SECRET_ALIAS_NAME" >> $GITHUB_ENV
-            echo "ALIAS_PASS=$SECRET_ALIAS_PASS" >> $GITHUB_ENV
+            # secrets are pasted by hand: drop line breaks and spaces around them
+            KS_PASS=$(printf '%s' "$SECRET_KEYSTORE_PASS" | tr -d '\r\n' | sed 's/^ *//; s/ *$//')
+            if [ -z "$KS_PASS" ]; then
+              echo "::error::Секрет KEYSTORE_PASS не задан"; exit 1
+            fi
+            echo "::add-mask::$KS_PASS"
+            export KS_PASS
+            if ! printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore; then
+              echo "::error::Секрет KEYSTORE_BASE64 повреждён: это не base64"; exit 1
+            fi
+            if ! KEYS=$(keytool -list -keystore release.keystore -storepass:env KS_PASS 2>&1); then
+              echo "::error::Ключ подписи не открывается: проверьте KEYSTORE_BASE64 и KEYSTORE_PASS"; exit 1
+            fi
+            KEY_ALIAS=${SECRET_ALIAS_NAME:-$(printf '%s\n' "$KEYS" | grep PrivateKeyEntry | head -n 1 | sed 's/, .*//')}
+            if [ -z "$KEY_ALIAS" ]; then
+              echo "::error::В KEYSTORE_BASE64 нет закрытого ключа"; exit 1
+            fi
+            echo "KEYSTORE_PASS=$KS_PASS" >> $GITHUB_ENV
+            echo "ALIAS_NAME=$KEY_ALIAS" >> $GITHUB_ENV
+            echo "ALIAS_PASS=${SECRET_ALIAS_PASS:-$KS_PASS}" >> $GITHUB_ENV
             echo "TEMP_KEY=false" >> $GITHUB_ENV
           else
             echo "::warning::Секреты подписи не заданы: APK подписан временным ключом"
