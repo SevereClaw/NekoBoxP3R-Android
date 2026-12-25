@@ -102,6 +102,14 @@
 
                         </LinearLayout>
 
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/russianApps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:checkable="false"
+                            android:text="@string/p3r_ru_apps" />
+
                         <com.google.android.material.textfield.TextInputLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

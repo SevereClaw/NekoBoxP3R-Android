@@ -5,6 +5,8 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
 import android.util.SparseBooleanArray
@@ -15,10 +17,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Filter
 import android.widget.Filterable
+import android.widget.TextView
 import androidx.annotation.UiThread
 import androidx.core.util.contains
 import androidx.core.util.set
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DefaultItemAnimator
@@ -38,6 +42,8 @@ import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.ktx.crossFadeFrom
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
+import io.nekohasekai.sagernet.utils.P3RRussianApps
+import io.nekohasekai.sagernet.utils.P3RSimpleMode
 import io.nekohasekai.sagernet.utils.PackageCache
 import io.nekohasekai.sagernet.widget.ListListener
 import kotlinx.coroutines.Dispatchers
@@ -232,6 +238,9 @@ class AppManagerActivity : ThemedActivity() {
             }
         }
         binding.autoSelectProxyApps.setOnClickListener { selectProxyApp() }
+        // NekoBoxP3R: that button uses a list made for China, keep it for the advanced mode only
+        binding.autoSelectProxyApps.isVisible = P3RSimpleMode.advanced
+        binding.russianApps.setOnClickListener { selectRussianApps() }
 
         initProxiedUids()
         binding.list.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
@@ -370,6 +379,68 @@ class AppManagerActivity : ThemedActivity() {
             }
             .setNegativeButton(R.string.no, null)
             .show()
+    }
+
+    /** NekoBoxP3R: shows the Russian apps found on the phone and takes the checked ones out of the VPN. */
+    private fun selectRussianApps() {
+        if (loader?.isActive == true) return // the list is still loading
+        val found = apps.filter { P3RRussianApps.matches(it.packageName) }
+            .sortedBy { it.name.toString().lowercase() }
+        if (found.isEmpty()) {
+            Snackbar.make(binding.list, R.string.p3r_ru_apps_none, Snackbar.LENGTH_LONG).show()
+            return
+        }
+
+        // "only selected apps use VPN" with nothing selected is not a choice yet: use the bypass mode
+        val bypass = DataStore.bypass || proxiedUids.size() == 0
+        val browsers = browserPackages()
+        val names = found.map {
+            if (it.packageName in browsers) getString(R.string.p3r_ru_apps_browser, it.name) else it.name
+        }.toTypedArray()
+        // A browser without VPN cannot open blocked sites, so it is never taken out by default
+        val withoutVpn = BooleanArray(found.size) {
+            found[it].packageName !in browsers || isProxiedApp(found[it]) == bypass
+        }
+
+        val padding = (24 * resources.displayMetrics.density).toInt()
+        val note = TextView(this).apply {
+            setText(R.string.p3r_ru_apps_note)
+            setPadding(padding, padding / 2, padding, 0)
+        }
+        MaterialAlertDialogBuilder(this).setTitle(R.string.p3r_ru_apps)
+            .setMultiChoiceItems(names, withoutVpn) { _, which, checked -> withoutVpn[which] = checked }
+            .setView(note)
+            .setPositiveButton(R.string.apply) { _, _ ->
+                if (bypass != DataStore.bypass) binding.bypassGroup.check(R.id.appProxyModeBypass)
+                found.forEachIndexed { i, app ->
+                    if (withoutVpn[i] == bypass) proxiedUids[app.uid] = true
+                    else proxiedUids.delete(app.uid)
+                }
+                DataStore.individual =
+                    apps.filter { isProxiedApp(it) }.joinToString("\n") { it.packageName }
+                apps = apps.sortedWith(compareBy({ !isProxiedApp(it) }, { it.name.toString() }))
+                appsAdapter.filter.filter(binding.search.text?.toString() ?: "")
+
+                val done = getString(R.string.p3r_ru_apps_done, withoutVpn.count { it })
+                Snackbar.make(binding.list, done, Snackbar.LENGTH_INDEFINITE).apply {
+                    if (DataStore.serviceState.started) {
+                        setAction(R.string.p3r_reconnect) { SagerNet.reloadService() }
+                    } else {
+                        duration = Snackbar.LENGTH_LONG
+                    }
+                }.show()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun browserPackages(): Set<String> {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/"))
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+        // MATCH_ALL (Android 6+) lists every browser, not only the default one
+        val flags = if (Build.VERSION.SDK_INT >= 23) PackageManager.MATCH_ALL else 0
+        return packageManager.queryIntentActivities(intent, flags)
+            .map { it.activityInfo.packageName }.toSet()
     }
 
     private fun getAutoProxyApps(content: String): List<String> {
